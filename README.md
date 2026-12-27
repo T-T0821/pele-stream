@@ -141,6 +141,7 @@ npm install
 npm test
 npm run demo       # playground
 npm run demo:chat  # chat UI with prepared answers
+npm run demo:responsive  # change the width and watch the layout follow
 ```
 
 ## License

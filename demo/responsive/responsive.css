@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffd23f, #241c02); --ink: light-dark(#1b1a17, #fff3c4); --sheet: light-dark(#ffffff, #14130f);
+  --sheet-ink: light-dark(#1b1a17, #f4f1e6); --accent: light-dark(#1447e6, #8fb0ff);
+  --pele-bg: var(--sheet); --pele-fg: var(--sheet-ink); --pele-muted: light-dark(#5d5a52, #b5b1a3); --pele-line: light-dark(#4a4842, #c4c0b2);
+  --pele-surface: light-dark(#e8eeff, #1d2745); --pele-surface-alt: light-dark(#d4dfff, #293760); --pele-border: var(--accent); --pele-accent: var(--accent);
+  --pele-font: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif; overflow-x: clip; }
+main { max-width: 1040px; margin: 0 auto; padding: 1.75rem 1rem 3rem; }
+h1 { margin: 0 0 1.25rem; font-size: clamp(1.7rem, 6vw, 2.75rem); line-height: 1.2; font-weight: 800; text-wrap: balance; word-break: auto-phrase; }
+button { min-height: 44px; padding: 0 0.9rem; font: inherit; font-size: 0.95rem; color: inherit; background: none; border: 2px solid var(--ink); border-radius: 8px; cursor: pointer; }
+button[aria-pressed='true'] { color: var(--bg); background: var(--ink); }
+.row { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.row button { flex: none; }
+.panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.25rem 0; }
+.devices { display: flex; flex: 1 1 280px; }
+.devices button { flex: 1; border-radius: 0; margin-left: -2px; font-weight: 700; }
+.devices button:first-child { margin-left: 0; border-radius: 8px 0 0 8px; }
+.devices button:last-child { border-radius: 0 8px 8px 0; }
+label { display: flex; flex: 1 1 280px; align-items: center; gap: 0.75rem; white-space: nowrap; }
+input { flex: 1; height: 44px; accent-color: var(--ink); }
+output { width: 3.6em; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage { position: relative; }
+.screen { position: absolute; top: 0; left: 50%; transform-origin: top center; padding: 1.25rem; color: var(--sheet-ink); background: var(--sheet); border: 3px solid var(--ink); border-radius: 18px; }
+.screen p { margin: 0; }
+.note { margin: 1rem 0 0; font-size: 0.9rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
