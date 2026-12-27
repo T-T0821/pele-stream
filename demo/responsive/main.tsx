@@ -86,11 +86,8 @@ function App() {
     return () => cancelAnimationFrame(frame);
   }, [target, width]);
 
-  const scale = Math.min(1, room / MAX);
-  const narrowScale = Math.min(1, room / 370);
-  // Wide frames must fit the real screen; narrow ones can be drawn larger to stay readable.
-  const progress = (width - MIN) / (MAX - MIN);
-  const zoom = narrowScale + (scale - narrowScale) * progress;
+  // Shrink the frame when it is wider than the real screen.
+  const zoom = Math.min(1, room / width);
 
   return (
     <main>
