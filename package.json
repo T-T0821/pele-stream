@@ -80,5 +80,11 @@
     "streamdown": {
       "optional": true
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/T-T0821/pele-stream.git"
+  },
+  "homepage": "https://github.com/T-T0821/pele-stream#readme",
+  "bugs": "https://github.com/T-T0821/pele-stream/issues"
 }
