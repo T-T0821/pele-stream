@@ -35,7 +35,8 @@ const plain: DiagramPlugin = {
 function App() {
   const [name, setName] = useState(Object.keys(answers)[0]!);
   const [speed, setSpeed] = useState(60);
-  const [compare, setCompare] = useState(true);
+  const [width, setWidth] = useState(100);
+  const [compare, setCompare] = useState(false);
   const [length, setLength] = useState(0);
   const [round, setRound] = useState(0);
   const answer = answers[name]!;
@@ -58,7 +59,7 @@ function App() {
     <main>
       <header>
         <h1>pele-stream</h1>
-        <p>AIが書いている途中のMermaidを、書けたところまで図にします。</p>
+        <p>AIが書いている途中のMermaidを、書けたところまで図にします。横幅を変えると、図の形も変わります。</p>
       </header>
       <div className="bar">
         <div className="tabs" role="group" aria-label="図の種類">
@@ -73,6 +74,10 @@ function App() {
           <input type="range" min="20" max="400" value={speed} onChange={(e) => setSpeed(+e.target.value)} />
         </label>
         <label>
+          横幅
+          <input id="width" type="range" min="35" max="100" value={width} onChange={(e) => setWidth(+e.target.value)} />
+        </label>
+        <label>
           <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />
           通常の連携と比べる
         </label>
@@ -81,14 +86,14 @@ function App() {
         </button>
       </div>
       <div className="columns" key={round} data-compare={compare || undefined}>
-        <section id="ours">
+        <section id="ours" style={{ width: `${width}%` }}>
           <h2>pele-stream</h2>
           <Streamdown isAnimating={streaming} plugins={{ renderers: [renderer] }}>
             {markdown}
           </Streamdown>
         </section>
         {compare ? (
-          <section id="plain">
+          <section id="plain" style={{ width: `${width}%` }}>
             <h2>Peleをそのまま渡した場合</h2>
             <Streamdown controls={false} isAnimating={streaming} plugins={{ mermaid: plain }}>
               {markdown}

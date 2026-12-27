@@ -108,9 +108,19 @@ if (result) element.innerHTML = result.svg;
 
 - Drawing happens once per finished line, not once per token.
 - The diagram never shrinks mid-stream, so the chat does not jump.
+- The layout follows the width of the container. In a narrow column, labels wrap and a left-to-right flowchart, state or class diagram turns vertical if it does not fit. Resizing lays it out again, and fullscreen uses the full window. Diagram types that cannot rearrange are scaled down instead.
 - When the stream ends, the source is drawn exactly as written. Nothing is repaired, and invalid Mermaid shows an error with its source.
 - Diagram types load on demand. On the server, register types with `pele/core` to get SVG in the HTML.
 - Model output is untrusted, so links and remote images are off by default. Turn them on with `options={{ links: true, images: true }}` only if you trust the source: a remote image can leak data as soon as it is displayed.
+
+### Width
+
+By default, diagrams may turn vertical only in containers narrower than 640px. Change that through [Pele's options](https://pele.run/api); keep the object outside your component.
+
+```tsx
+const options = { directionBreakpoint: 800 }; // turn vertical in wider columns too
+const fixed = { autoDirection: false }; // always keep the direction the source asks for
+```
 
 ## Theming
 

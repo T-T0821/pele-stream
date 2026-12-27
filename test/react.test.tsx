@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { isValidElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import Markdown from 'react-markdown';
 import { Streamdown } from 'streamdown';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PeleDiagram } from '../src/react.js';
 import { peleRenderer } from '../src/streamdown.js';
 import { samples } from './samples.js';
@@ -66,6 +66,67 @@ describe('PeleDiagram', () => {
   it('renders on the server without a DOM', () => {
     // flowchart was loaded by the tests above
     expect(renderToString(<PeleDiagram code={'flowchart TD\n  A --> B'} />)).toContain('<svg');
+  });
+});
+
+describe('width', () => {
+  const code = `flowchart LR
+  A[Receive the order] --> B[Charge the card] --> C[Pick the items] --> D[Pack the box] --> E[Ship it]`;
+  let width = 0;
+  let resized = () => {};
+  const resizeTo = (next: number) => {
+    width = next;
+    act(() => resized());
+  };
+  const isTall = (root: ParentNode) => {
+    const [, , w, h] = root.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number);
+    return h! > w!;
+  };
+
+  beforeEach(() => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('turns a wide flowchart vertical when narrow, and back', async () => {
+    width = 1200;
+    const { container } = render(<PeleDiagram code={code} />);
+    await waitFor(() => expect(container.querySelector('svg')).toBeTruthy());
+    expect(isTall(container)).toBe(false);
+    resizeTo(360);
+    expect(isTall(container)).toBe(true);
+    resizeTo(1200);
+    expect(isTall(container)).toBe(false);
+  });
+
+  it('keeps the direction when autoDirection is off', async () => {
+    width = 360;
+    const options = { autoDirection: false };
+    const { container } = render(<PeleDiagram code={code} options={options} />);
+    await waitFor(() => expect(container.querySelector('svg')).toBeTruthy());
+    expect(isTall(container)).toBe(false);
+  });
+
+  it('ignores the small growth caused by a disappearing scrollbar', async () => {
+    width = 400;
+    const { container } = render(<PeleDiagram code={code} />);
+    await waitFor(() => expect(container.querySelector('svg')).toBeTruthy());
+    const before = container.querySelector('svg');
+    resizeTo(415);
+    expect(container.querySelector('svg')).toBe(before);
   });
 });
 

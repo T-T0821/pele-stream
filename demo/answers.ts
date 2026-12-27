@@ -1,6 +1,15 @@
 const fence = (body: string) => `\`\`\`mermaid\n${body.trim()}\n\`\`\``;
 
 export const answers: Record<string, string> = {
+  横長の図: `記事を公開するまでの流れです。
+
+${fence(`flowchart LR
+  A[下書き] --> B[レビュー] --> C{問題ない?}
+  C -->|はい| D[画像を用意]
+  C -->|いいえ| A
+  D --> E[予約] --> F([公開])`)}
+
+レビューで問題が見つかると下書きに戻ります。`,
   フローチャート: `注文処理の流れです。
 
 ${fence(`flowchart TD

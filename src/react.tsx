@@ -67,9 +67,33 @@ const SAFE_OPTIONS: RenderOptions = { links: false, images: false };
 
 const toError = (cause: unknown) => (cause instanceof Error ? cause : new Error(String(cause)));
 
+/** Smallest widening worth a new layout; see `useWidth`. */
+const MIN_GROWTH = 24;
+
+/** Width of an element, in whole pixels, kept up to date as it is resized. */
+function useWidth(element: HTMLElement | null): number | undefined {
+  const [width, setWidth] = useState<number>();
+  useBrowserLayoutEffect(() => {
+    if (!element) return;
+    const measure = () => {
+      const next = element.clientWidth;
+      if (next === 0) return; // hidden
+      // A new layout can add or remove the page scrollbar, which changes the width
+      // again. Ignoring small growth keeps that from flipping back and forth forever.
+      setWidth((now) => (now !== undefined && next > now && next - now < MIN_GROWTH ? now : next));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element]);
+  return width;
+}
+
 type Outcome = { svg: string | null; error: Error | null };
 
-function useDiagram(code: string, streaming: boolean, options: RenderOptions | undefined, idPrefix: string) {
+function useDiagram(code: string, streaming: boolean, options: RenderOptions) {
   // While streaming, only finished lines matter, so tokens within a line cost nothing.
   const source = streaming ? completeLines(code) : code;
   const type = useMemo(() => detectType(source), [source]);
@@ -91,14 +115,13 @@ function useDiagram(code: string, streaming: boolean, options: RenderOptions | u
 
   const outcome = useMemo<Outcome>(() => {
     if (!ready) return { svg: null, error: null };
-    const merged = { ...SAFE_OPTIONS, ...options, idPrefix };
-    if (streaming) return { svg: renderPartial(source, merged)?.svg ?? null, error: null };
+    if (streaming) return { svg: renderPartial(source, options)?.svg ?? null, error: null };
     try {
-      return { svg: render(source, merged).svg, error: null };
+      return { svg: render(source, options).svg, error: null };
     } catch (cause) {
       return { svg: null, error: toError(cause) };
     }
-  }, [ready, streaming, source, options, idPrefix]);
+  }, [ready, streaming, source, options]);
 
   // Keep the previous drawing on screen whenever the new snapshot has none.
   const [last, setLast] = useState<string | null>(null);
@@ -136,13 +159,24 @@ function DefaultError({ code, error, label }: PeleErrorProps & { label: string }
   );
 }
 
-function Fullscreen({ svg, closeLabel, onClose }: { svg: string; closeLabel: string; onClose: () => void }) {
+interface FullscreenProps {
+  code: string;
+  options: RenderOptions;
+  closeLabel: string;
+  onClose: () => void;
+}
+
+function Fullscreen({ code, options, closeLabel, onClose }: FullscreenProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal();
   }, []);
-  const html = useMemo(() => ({ __html: svg }), [svg]);
+  // Lay out again: the dialog is usually much wider than the chat column.
+  const html = useMemo(() => {
+    const wide = { ...options, idPrefix: `${options.idPrefix}-full`, maxWidth: window.innerWidth * 0.9 };
+    return { __html: render(code, wide).svg };
+  }, [code, options]);
   useEffect(() => {
     if (!stage.current) return;
     const zoom = enableZoom(stage.current, { always: true, controls: true });
@@ -169,11 +203,18 @@ export function PeleDiagram({
   className,
 }: PeleDiagramProps): ReactNode {
   const idPrefix = `pele${useId().replace(/[^\w-]/g, '')}`;
-  const { svg, error } = useDiagram(code, streaming, options, idPrefix);
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const width = useWidth(root);
+  const merged = useMemo(
+    () => ({ ...SAFE_OPTIONS, maxWidth: width, ...options, idPrefix }),
+    [width, options, idPrefix],
+  );
+  const { svg, error } = useDiagram(code, streaming, merged);
   const show = typeof controls === 'object' ? controls : {};
   const text = { ...DEFAULT_LABELS, ...labels };
   const canvas = useRef<HTMLDivElement>(null);
   const seen = useRef<Set<string>>(new Set());
+  const heldWidth = useRef(width);
   const [copied, setCopied] = useState(false);
   const [full, setFull] = useState(false);
   const html = useMemo(() => (svg === null ? null : { __html: svg }), [svg]);
@@ -189,9 +230,11 @@ export function PeleDiagram({
       if (streaming && !seen.current.has(id)) node.classList.add('pele-stream-new');
     }
     seen.current = now;
-    // Never shrink mid-stream: that would make the chat scroll position jump.
+    // Never shrink mid-stream, unless resized: that would make the chat scroll position jump.
+    if (heldWidth.current !== width) el.style.minHeight = '';
+    heldWidth.current = width;
     el.style.minHeight = streaming ? `${el.offsetHeight}px` : '';
-  }, [html, streaming]);
+  }, [html, streaming, width]);
 
   useEffect(() => {
     if (!copied) return;
@@ -226,7 +269,7 @@ export function PeleDiagram({
   }
 
   return (
-    <div className={['pele-stream', className].filter(Boolean).join(' ')} data-streaming={streaming || undefined}>
+    <div ref={setRoot} className={['pele-stream', className].filter(Boolean).join(' ')} data-streaming={streaming || undefined}>
       {html ? (
         <div ref={canvas} className="pele-stream-canvas" dangerouslySetInnerHTML={html} />
       ) : (
@@ -253,8 +296,8 @@ export function PeleDiagram({
           ) : null}
         </div>
       ) : null}
-      {full && svg !== null ? (
-        <Fullscreen svg={svg.replaceAll(idPrefix, `${idPrefix}-full`)} closeLabel={text.close} onClose={() => setFull(false)} />
+      {full && html && !streaming ? (
+        <Fullscreen code={code} options={merged} closeLabel={text.close} onClose={() => setFull(false)} />
       ) : null}
     </div>
   );
