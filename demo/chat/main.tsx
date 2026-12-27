@@ -65,6 +65,7 @@ function App() {
   const stop = useRef<AbortController | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
+  const lastTop = useRef(0);
   const latest = useRef({ turns, draft });
   latest.current = { turns, draft };
 
@@ -131,7 +132,10 @@ function App() {
         className="log"
         ref={log}
         onScroll={({ currentTarget: el }) => {
-          follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+          // Only an upward scroll stops following: the answer itself also moves the bottom away.
+          if (el.scrollHeight - el.scrollTop - el.clientHeight < 60) follow.current = true;
+          else if (el.scrollTop < lastTop.current) follow.current = false;
+          lastTop.current = el.scrollTop;
         }}
       >
         <div className="column">
