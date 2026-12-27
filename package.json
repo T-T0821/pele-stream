@@ -44,7 +44,9 @@
     "demo": "vite demo",
     "demo:build": "vite build demo",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "compare": "npm run build && node test/compare.mjs"
+    "compare": "npm run build && node test/compare.mjs",
+    "demo:chat": "vite demo/chat --config demo/vite.config.ts",
+    "demo:chat:build": "vite build demo/chat --config demo/vite.config.ts"
   },
   "engines": {
     "node": ">=20"

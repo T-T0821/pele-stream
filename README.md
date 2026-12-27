@@ -6,6 +6,8 @@ pele-stream is a streaming layer on top of [Pele](https://pele.run), the fast Me
 
 [日本語](./README.ja.md)
 
+![A chat answer with a sequence diagram growing line by line](./docs/chat.gif)
+
 ## Why
 
 Half a Mermaid diagram is usually not valid Mermaid. The moment a model opens a `subgraph`, a `loop` or a `class {`, the source stops parsing until the matching `end` or `}` arrives, so the diagram freezes. Half-typed lines are the opposite problem: `subgra` is a valid flowchart node, so a stray box appears.
@@ -47,6 +49,8 @@ const plugins = { renderers: [peleRenderer] };
 ```
 
 `isAnimating` matters: without it Streamdown does not say which code block is unfinished.
+
+If an answer is cut short, for example by a Stop button, keep `isAnimating` on for that message. The half-written diagram then keeps its partial drawing instead of being reported as invalid.
 
 To change options, create the renderer once, outside your component:
 
@@ -135,7 +139,8 @@ Set [Pele's CSS variables](https://pele.run/theming) on any parent. Theme switch
 ```sh
 npm install
 npm test
-npm run demo
+npm run demo       # playground
+npm run demo:chat  # chat UI with prepared answers
 ```
 
 ## License

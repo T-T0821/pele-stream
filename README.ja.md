@@ -6,6 +6,8 @@ Obsidianチームの高速なMermaid描画エンジン[Pele](https://pele.run)�
 
 [English](./README.md)
 
+![チャットの返答の中で、シーケンス図が1行ずつ育つ様子](./docs/chat.gif)
+
 ## なぜ必要か
 
 途中まで書かれたMermaidは、たいてい文法として正しくありません。`subgraph`や`loop`、`class {`が始まると、対応する`end`や`}`が届くまで解析できず、図が止まります。逆に`subgra`のような書きかけの行は1つのノードとして解釈され、余計な箱が出ます。
@@ -37,6 +39,8 @@ const plugins = { renderers: [renderer] };
 ```
 
 `isAnimating`は必ず渡してください。渡さないと、どのコードブロックが書きかけなのかをStreamdownが判別できません。
+
+「止める」ボタンなどで返答が途中で終わったときは、そのメッセージの`isAnimating`を`true`のままにしてください。書きかけの図がエラーにならず、描けたところまで残ります。
 
 ## 横幅への対応
 
