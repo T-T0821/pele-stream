@@ -12,10 +12,10 @@ const plugins = {
     createPeleRenderer({
       controls: { download: false }, // the hosted demo runs in a sandbox that blocks downloads
       labels: {
-        loading: '図を描いています…',
-        failed: 'AIが書いた図に誤りがあり、描けませんでした。',
+        loading: '図を生成中…',
+        failed: 'Mermaidの記述に誤りがあるため、図を表示できませんでした。',
         copy: 'コピー',
-        copied: 'コピーしました',
+        copied: 'コピー済み',
         fullscreen: '拡大',
         close: '閉じる',
       },
@@ -25,11 +25,11 @@ const plugins = {
 const linkSafety = { enabled: false };
 
 const PROBLEMS: Record<string, string> = {
-  not_granted: 'Claudeの利用が許可されていません。ページを開き直すと、もう一度許可を選べます。',
+  not_granted: 'Claudeの利用が許可されていません。ページを再読み込みすると、もう一度許可できます。',
   sampling_disabled: 'このアカウントではClaudeを利用できません。',
-  rate_limited: '利用上限に達したか、送信が続きすぎました。少し待ってからお試しください。',
+  rate_limited: '利用上限に達したか、短時間に送信しすぎています。しばらく待ってからお試しください。',
   session_expired: 'もう一度Claudeにサインインしてください。',
-  refused: 'Claudeはこの質問に答えられませんでした。聞き方を変えてお試しください。',
+  refused: 'Claudeはこの質問に答えられませんでした。質問の表現を変えてお試しください。',
 };
 
 /** Reveal text at a steady pace: models and networks deliver it in bursts. */
@@ -46,7 +46,7 @@ function useSteady(text: string, live: boolean) {
 
 function Answer({ turn, live }: { turn: Turn; live: boolean }) {
   const { shown, settled } = useSteady(turn.content, live);
-  if (shown === '' && live) return <p className="thinking">考えています…</p>;
+  if (shown === '' && live) return <p className="thinking">考え中…</p>;
   // An answer that was cut short stays "animating", so a half-written diagram keeps its partial drawing.
   return (
     <Streamdown controls={false} isAnimating={live || !settled || turn.cut} linkSafety={linkSafety} plugins={plugins}>
@@ -111,7 +111,7 @@ function App() {
       if (code === 'refused') text = '';
       if (text) answer(text, true);
       else setTurns(asked);
-      if (code !== 'cancelled') setProblem(PROBLEMS[code] ?? '返答の途中で接続が切れました。もう一度お試しください。');
+      if (code !== 'cancelled') setProblem(PROBLEMS[code] ?? '回答の途中で接続が切れました。もう一度お試しください。');
     } finally {
       setBusy(false);
     }
@@ -141,13 +141,13 @@ function App() {
         <div className="column">
           {turns.length === 0 ? (
             <div className="intro">
-              <h1>聞くと、図が育ちながら返ってきます</h1>
+              <h1>質問に図で答えるAIチャット</h1>
               <p>
                 {ask?.real
-                  ? 'Claudeが実際に答えます。利用量はあなたのClaudeアカウントに含まれます。'
+                  ? '回答に含まれる図が、出力中からリアルタイムに表示されます。回答にはお使いのClaudeアカウントの利用枠を使用します。'
                   : ask
-                    ? 'この画面はAIにつながっていません。用意した返答を表示します。'
-                    : 'Claudeにつないでいます…'}
+                    ? '回答に含まれる図が、出力中からリアルタイムに表示されます。このページはAIに接続していないため、サンプルの回答を表示します。'
+                    : 'Claudeに接続中…'}
               </p>
             </div>
           ) : null}
@@ -159,7 +159,7 @@ function App() {
             ) : (
               <div className="answer" key={i}>
                 <Answer turn={turn} live={busy && i === turns.length - 1} />
-                {turn.cut ? <p className="note">ここで止まりました。</p> : null}
+                {turn.cut ? <p className="note">回答はここで中断されました。</p> : null}
               </div>
             ),
           )}
@@ -193,15 +193,15 @@ function App() {
             />
             {busy ? (
               <button type="button" onClick={() => stop.current?.abort()}>
-                止める
+                停止
               </button>
             ) : (
               <button type="submit" disabled={!ask || draft.trim() === ''}>
-                送る
+                送信
               </button>
             )}
           </form>
-          {ask && !ask.real && turns.length > 0 ? <p className="note">用意した返答を表示しています(AIには未接続)</p> : null}
+          {ask && !ask.real && turns.length > 0 ? <p className="note">サンプルの回答を表示しています（AIには接続していません）</p> : null}
         </div>
       </div>
     </>

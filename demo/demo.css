@@ -28,3 +28,4 @@ section { padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var
 #source pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.8rem/1.6 ui-monospace, Menlo, monospace; }
 #plain svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 @media (max-width: 900px) { .columns, .columns[data-compare] { grid-template-columns: minmax(0, 1fr); } }
+p, li { text-wrap: pretty; word-break: auto-phrase; }

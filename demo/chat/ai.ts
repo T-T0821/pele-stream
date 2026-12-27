@@ -46,7 +46,7 @@ export const askSample: Ask = async (turns, onText, signal) => {
   const question = turns.at(-1)!.content;
   const answer =
     samples[question] ??
-    'この画面はAIにつながっていないため、用意した返答だけを表示できます。下の質問例から選んでください。';
+    'このページはAIに接続していないため、サンプルの回答だけを表示できます。下の質問例から選んでください。';
   await pause(700, signal);
   for (let end = 0; end < answer.length; ) {
     end = Math.min(answer.length, end + 6 + ((end * 7) % 11));

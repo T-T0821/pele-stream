@@ -14,16 +14,16 @@ const MAX = 960;
 
 const DIAGRAMS: Record<string, string> = {
   フローチャート: `flowchart LR
-  A[注文を受付] --> B{在庫はある?}
-  B -->|ある| C[決済] --> D[梱包] --> E[発送] --> F([到着])
-  B -->|ない| G[入荷を待つ] --> B`,
+  A[注文受付] --> B{在庫あり?}
+  B -->|はい| C[決済] --> D[梱包] --> E[発送] --> F([配達完了])
+  B -->|いいえ| G[入荷待ち] --> B`,
   状態遷移図: `stateDiagram-v2
   direction LR
   [*] --> 下書き
   下書き --> レビュー中 : 提出
   レビュー中 --> 下書き : 差し戻し
   レビュー中 --> 予約済み : 承認
-  予約済み --> 公開中 : 時刻になる
+  予約済み --> 公開中 : 公開日時に到達
   公開中 --> [*]`,
   クラス図: `classDiagram
   direction LR
@@ -33,7 +33,7 @@ const DIAGRAMS: Record<string, string> = {
   }
   class 注文 {
     +Date 日時
-    +取り消す()
+    +キャンセルする()
   }
   class 明細 {
     +int 数量
@@ -42,15 +42,22 @@ const DIAGRAMS: Record<string, string> = {
     +String 名称
     +int 価格
   }
-  会員 --> 注文 : 行う
+  会員 --> 注文 : 注文する
   注文 --> 明細 : 含む
-  明細 --> 商品 : 指す`,
+  明細 --> 商品 : 参照`,
   タイムライン: `timeline
   1月 : 企画
   2月 : 設計
   3月 : 開発
-  4月 : 試験
-  5月 : 公開`,
+  4月 : テスト
+  5月 : リリース`,
+};
+
+const CAPTIONS: Record<string, string> = {
+  フローチャート: '注文から配達までの流れです。',
+  状態遷移図: '記事が公開されるまでの状態遷移です。',
+  クラス図: '会員、注文、商品の関係です。',
+  タイムライン: 'リリースまでのスケジュールです。',
 };
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,7 +98,7 @@ function App() {
 
   return (
     <main>
-      <h1>横幅が変わると、図は並び直します</h1>
+      <h1>画面幅に合わせて図のレイアウトが変わります</h1>
       <div className="row" role="group" aria-label="図の種類">
         {Object.keys(DIAGRAMS).map((key) => (
           <button type="button" key={key} aria-pressed={key === name} onClick={() => setName(key)}>
@@ -125,13 +132,13 @@ function App() {
       </div>
       <div className="stage" ref={stage} style={{ height: height * zoom }}>
         <div className="screen" ref={screen} style={{ width, transform: `translateX(-50%) scale(${zoom})` }}>
-          <p>{name}で説明します。</p>
+          <p>{CAPTIONS[name]}</p>
           <PeleDiagram key={name} code={DIAGRAMS[name]!} controls={false} />
         </div>
       </div>
       <p className="note">
-        {zoom < 0.99 ? `実際の画面に収まるよう、${Math.round(zoom * 100)}%に縮小して表示しています。` : ''}
-        図は枠の中の幅だけを見て形を決めています。
+        {zoom < 0.99 ? `お使いの画面に収まるよう、${Math.round(zoom * 100)}%に縮小して表示しています。` : ''}
+        図のレイアウトは、枠の幅に応じて自動で決まります。
       </p>
     </main>
   );

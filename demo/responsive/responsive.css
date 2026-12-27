@@ -29,3 +29,4 @@ output { width: 3.6em; text-align: end; font-weight: 700; font-variant-numeric: 
 .screen p { margin: 0; }
 .note { margin: 1rem 0 0; font-size: 0.9rem; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+p, li { text-wrap: pretty; word-break: auto-phrase; }
