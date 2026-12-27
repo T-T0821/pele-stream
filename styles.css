@@ -1,0 +1,40 @@
+.pele-stream { position: relative; margin: 1rem 0; }
+.pele-stream-canvas { overflow-x: auto; }
+.pele-stream-canvas > svg { display: block; margin: 0 auto; }
+.pele-stream-loading { padding: 1.5rem; text-align: center; opacity: 0.6; }
+
+.pele-stream-controls {
+  position: absolute; top: 0; right: 0; display: flex; gap: 0.25rem;
+  opacity: 0; transition: opacity 0.15s;
+}
+.pele-stream:hover .pele-stream-controls,
+.pele-stream-controls:focus-within { opacity: 1; }
+@media (hover: none) { .pele-stream-controls { position: static; justify-content: flex-end; opacity: 1; } }
+
+.pele-stream-controls button,
+.pele-stream-close {
+  padding: 0.25rem 0.6rem; font: inherit; font-size: 0.75rem; cursor: pointer;
+  color: var(--pele-fg, #1f1f1f); background: var(--pele-surface, #f3f3f3);
+  border: 1px solid var(--pele-border, #8a8a8a); border-radius: 6px;
+}
+
+.pele-stream-dialog {
+  width: 96vw; height: 94vh; max-width: none; max-height: none; margin: auto; padding: 3.5rem 1rem 1rem; box-sizing: border-box; overflow: hidden;
+  color: var(--pele-fg, #1f1f1f); background: var(--pele-bg, #fff);
+  border: 1px solid var(--pele-border, #8a8a8a); border-radius: 12px;
+}
+.pele-stream-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.pele-stream-close { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 1; }
+.pele-stream-stage { width: 100%; height: 100%; }
+/* Pele sets height: auto inline; fill the dialog instead so tall diagrams fit. */
+.pele-stream-stage > svg { display: block; width: 100%; height: 100% !important; }
+
+.pele-stream-error { margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid var(--pele-critical, #e45756); border-radius: 8px; }
+.pele-stream-error p { margin: 0 0 0.5rem; }
+.pele-stream-error pre { margin: 0.5rem 0 0; overflow-x: auto; font-size: 0.8rem; }
+.pele-stream-message { opacity: 0.7; }
+
+@keyframes pele-stream-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pele-stream-new { animation: pele-stream-in 0.35s ease-out; }
+}

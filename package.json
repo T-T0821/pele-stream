@@ -1,0 +1,84 @@
+{
+  "name": "pele-stream",
+  "version": "0.1.0",
+  "description": "Draw Mermaid diagrams while the AI is still typing them. Streaming renderer for Streamdown and React, powered by Pele.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "mermaid",
+    "pele",
+    "streamdown",
+    "streaming",
+    "ai",
+    "chat",
+    "react",
+    "markdown",
+    "diagram"
+  ],
+  "files": [
+    "dist",
+    "styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./streamdown": {
+      "types": "./dist/streamdown.d.ts",
+      "import": "./dist/streamdown.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "vite demo",
+    "demo:build": "vite build demo",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "compare": "npm run build && node test/compare.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pele": "^1.13.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "puppeteer-core": "^25.19.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "streamdown": "^2.8.4",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "streamdown": "^2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "streamdown": {
+      "optional": true
+    }
+  }
+}
