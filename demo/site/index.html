@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pele-stream</title>
+    <meta name="description" content="AIが出力している途中のMermaidを、リアルタイムで図として表示するライブラリ。StreamdownとReactに対応。" />
+    <meta property="og:title" content="pele-stream" />
+    <meta property="og:description" content="AIが出力している途中のMermaidを、リアルタイムで図として表示" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://t-t0821.github.io/pele-stream/" />
+    <style>
+      :root { color-scheme: light dark; --bg: light-dark(#ffffff, #17120f); --ink: light-dark(#1d1613, #f3e9e3); --soft: light-dark(#75665f, #ae9c93); --field: light-dark(#fbeee7, #2a201b); --accent: light-dark(#c8371b, #ff8a66); --on-accent: light-dark(#ffffff, #2a0d04); }
+      * { box-sizing: border-box; min-width: 0; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+      p, h1, h2 { text-wrap: pretty; word-break: auto-phrase; }
+      header { color: var(--on-accent); background: var(--accent); }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+      .hero { display: grid; gap: 2rem; align-items: center; padding-block: 3rem; }
+      h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.05; }
+      .hero p { font-size: 1.15rem; margin: 1rem 0 1.5rem; }
+      .hero img { display: block; width: 100%; height: auto; border-radius: 10px; }
+      a { color: inherit; }
+      .repo { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; font-weight: 700; text-decoration: none; color: var(--accent); background: var(--on-accent); border-radius: 10px; }
+      h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
+      ul { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+      li a { display: block; height: 100%; padding: 1.25rem; text-decoration: none; background: var(--field); border-radius: 12px; }
+      li a:hover strong { text-decoration: underline; }
+      li strong { display: block; font-size: 1.15rem; color: var(--accent); }
+      pre { margin: 0; padding: 1rem 1.25rem; overflow-x: auto; background: var(--field); border-radius: 12px; font: 0.95rem/1.6 ui-monospace, Menlo, monospace; }
+      footer { margin: 3rem 0 2rem; color: var(--soft); font-size: 0.9rem; }
+      :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+      @media (min-width: 800px) { .hero { grid-template-columns: 1fr 1.2fr; } ul { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap hero">
+        <div>
+          <h1>pele-stream</h1>
+          <p>AIが出力している途中のMermaidを、リアルタイムで図として表示するライブラリです。</p>
+          <a class="repo" href="https://github.com/T-T0821/pele-stream">GitHubで見る</a>
+        </div>
+        <img src="chat.gif" width="720" height="540" alt="チャットの回答の中で、シーケンス図が1行ずつ描画されていく様子" />
+      </div>
+    </header>
+    <main class="wrap">
+      <h2>デモ</h2>
+      <ul>
+        <li><a href="chat/"><strong>AI図解チャット</strong>チャットの回答に含まれる図の表示を試せます。サンプルの回答を使用しています。</a></li>
+        <li><a href="responsive/"><strong>レスポンシブ表示</strong>画面幅に合わせて、図のレイアウトが変わる様子を確認できます。</a></li>
+        <li><a href="compare/"><strong>表示の比較</strong>Peleを単体で使った場合と並べて、出力中の表示を比較できます。</a></li>
+      </ul>
+      <h2>インストール</h2>
+      <pre>npm install github:T-T0821/pele-stream</pre>
+      <p>使い方は<a href="https://github.com/T-T0821/pele-stream/blob/main/README.ja.md">README</a>をご覧ください。</p>
+      <footer>MITライセンス。Obsidian、Pele、Vercelとは関係のない非公式のプロジェクトです。</footer>
+    </main>
+  </body>
+</html>

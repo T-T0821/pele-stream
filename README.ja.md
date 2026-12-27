@@ -4,7 +4,7 @@ AIが**出力している途中の**Mermaidを、リアルタイムで図とし�
 
 Obsidianチームの高速なMermaid描画エンジン[Pele](https://pele.run)をベースに、ストリーミング表示に対応させています。[Streamdown](https://streamdown.ai)、react-markdown、フレームワークなしのJavaScriptで使えます。
 
-[English](./README.md)
+[デモサイト](https://t-t0821.github.io/pele-stream/) · [English](./README.md)
 
 ![チャットの回答の中で、シーケンス図が1行ずつ描画されていく様子](./docs/chat.gif)
 
@@ -18,8 +18,10 @@ pele-streamは、受信が完了した行だけを使い、閉じられていな
 
 ## Streamdownで使う
 
+npmにはまだ公開していないため、GitHubからインストールします。
+
 ```sh
-npm install pele-stream
+npm install github:T-T0821/pele-stream
 ```
 
 ```tsx

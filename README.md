@@ -4,7 +4,7 @@ Draw Mermaid diagrams **while the AI is still typing them**.
 
 pele-stream is a streaming layer on top of [Pele](https://pele.run), the fast Mermaid renderer from the Obsidian team. It works with [Streamdown](https://streamdown.ai), react-markdown, or plain JavaScript.
 
-[日本語](./README.ja.md)
+[Live demos](https://t-t0821.github.io/pele-stream/) (in Japanese) · [日本語](./README.ja.md)
 
 ![A chat answer with a sequence diagram growing line by line](./docs/chat.gif)
 
@@ -30,8 +30,10 @@ If you only need finished diagrams, or want Streamdown's built-in Mermaid toolba
 
 ## Install
 
+Not on npm yet. Install it from GitHub:
+
 ```sh
-npm install pele-stream
+npm install github:T-T0821/pele-stream
 ```
 
 ## Streamdown

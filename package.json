@@ -48,7 +48,9 @@
     "demo:chat": "vite demo/chat --config demo/vite.config.ts",
     "demo:chat:build": "vite build demo/chat --config demo/vite.config.ts",
     "demo:responsive": "vite demo/responsive --config demo/vite.config.ts",
-    "demo:responsive:build": "vite build demo/responsive --config demo/vite.config.ts"
+    "demo:responsive:build": "vite build demo/responsive --config demo/vite.config.ts",
+    "prepare": "tsup",
+    "site": "npm run demo:build && npm run demo:chat:build && npm run demo:responsive:build && node demo/site/assemble.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -89,6 +91,6 @@
     "type": "git",
     "url": "git+https://github.com/T-T0821/pele-stream.git"
   },
-  "homepage": "https://github.com/T-T0821/pele-stream#readme",
+  "homepage": "https://t-t0821.github.io/pele-stream/",
   "bugs": "https://github.com/T-T0821/pele-stream/issues"
 }
