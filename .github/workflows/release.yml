@@ -1,0 +1,30 @@
+name: Release
+# Uploads the version in package.json to npm's staging area.
+# Nothing is released until a maintainer approves it on npmjs.com with 2FA.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Check the package without uploading it
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # The token is only visible to this step, and package scripts don't run in it.
+      - run: npm stage publish --ignore-scripts --access public --provenance --dry-run=${{ inputs.dry-run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
